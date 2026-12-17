@@ -1,0 +1,28 @@
+schema_version: docspectra.frontier_direct_config.v1
+task_id: frontier-direct-task-v1
+task_text: >-
+  Inspect only the supplied bounded repository evidence. Propose accurate,
+  necessary documentation improvements within the allowed files and supplied
+  change budget. Improve clarity, completeness, consistency, and navigability
+  while preserving supported technical meaning, commands, APIs, and safety
+  constraints. Ground every change in the supplied repository evidence; do not
+  speculate or invent unsupported behavior. Return only bounded patch proposals
+  in the required schema. You are not given, and must not infer, metric
+  findings, optimization targets, evaluation questions, gold answers, retrieved
+  contexts, or evaluation outcomes.
+scope_policy_id: frontier-direct-scope-v1
+matching_reference_condition: combined
+ranking_fields:
+  - source_identity
+  - corpus_id
+  - paired_seed
+  - normalized_path
+rank_algorithm: sha256_canonical_json
+presentation_order: normalized_lexical_path
+author_request_count: 1
+style_constraints:
+  - Follow the existing Markdown and repository documentation style.
+  - Prefer small, necessary changes over broad rewriting.
+safety_constraints:
+  - Preserve supported commands, APIs, configuration, and security meaning.
+  - Use only supplied repository evidence and make no unsupported claim.

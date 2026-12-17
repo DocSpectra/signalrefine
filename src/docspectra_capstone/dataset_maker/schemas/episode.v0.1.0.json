@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Documentation task episode 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "episode_id",
+    "record_revision",
+    "run_id",
+    "synthetic",
+    "status",
+    "discovery",
+    "source",
+    "task",
+    "classification",
+    "provenance",
+    "temporal",
+    "intervention",
+    "snapshots",
+    "pairing",
+    "resolution",
+    "answerability",
+    "supports",
+    "references",
+    "evidence",
+    "dedup",
+    "split",
+    "review",
+    "rights",
+    "quality"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "episode_id": {
+      "type": "string",
+      "pattern": "^ep_[a-f0-9]{64}$"
+    },
+    "record_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "synthetic": {
+      "type": "boolean"
+    },
+    "status": {
+      "enum": [
+        "core",
+        "exploratory",
+        "rejected",
+        "quarantined"
+      ]
+    },
+    "discovery": {
+      "$ref": "#/$defs/discovery"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "task": {
+      "$ref": "#/$defs/task"
+    },
+    "classification": {
+      "$ref": "#/$defs/classification"
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "temporal": {
+      "$ref": "#/$defs/temporal"
+    },
+    "intervention": {
+      "$ref": "#/$defs/intervention"
+    },
+    "snapshots": {
+      "$ref": "#/$defs/snapshots"
+    },
+    "pairing": {
+      "$ref": "#/$defs/pairing"
+    },
+    "resolution": {
+      "$ref": "#/$defs/resolution"
+    },
+    "answerability": {
+      "$ref": "#/$defs/answerability"
+    },
+    "supports": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/support"
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "dedup": {
+      "$ref": "#/$defs/dedup"
+    },
+    "split": {
+      "enum": [
+        "calibration",
+        "development",
+        "test",
+        "pilot_unsplit",
+        "excluded"
+      ]
+    },
+    "review": {
+      "$ref": "#/$defs/review_summary"
+    },
+    "rights": {
+      "$ref": "#/$defs/rights"
+    },
+    "quality": {
+      "$ref": "#/$defs/quality"
+    }
+  },
+  "$defs": {
+    "discovery": {"type": "object","additionalProperties": false,"required": ["direction","candidate_id","query_manifest"],"properties": {"direction": {"enum": ["docs_first","question_first"]},"candidate_id": {"type": "string"},"query_manifest": {"type": "string"}}},
+    "source": {"type": "object","additionalProperties": false,"required": ["provider","repository","url","native_id","created_at","observed_at","revision_id","historical_body_status"],"properties": {"provider": {"enum": ["github_issue","github_discussion","stackoverflow"]},"repository": {"anyOf": [{"type": "string"},{"type": "null"}]},"url": {"type": "string","format": "uri"},"native_id": {"type": "string"},"created_at": {"type": "string","format": "date-time","pattern": "Z$"},"observed_at": {"type": "string","format": "date-time","pattern": "Z$"},"revision_id": {"anyOf": [{"type": "string"},{"type": "null"}]},"historical_body_status": {"enum": ["verified_at_cutoff","unchanged_evidenced","current_only","unknown"]}}},
+    "environment": {"type": "object","additionalProperties": false,"required": ["software_version","platform","dependencies_manifest","version_evidence_ids"],"properties": {"software_version": {"anyOf": [{"type": "string"},{"type": "null"}]},"platform": {"anyOf": [{"type": "string"},{"type": "null"}]},"dependencies_manifest": {"anyOf": [{"type": "string"},{"type": "null"}]},"version_evidence_ids": {"type": "array","items": {"type": "string"}}}},
+    "requirement": {"type": "object","additionalProperties": false,"required": ["id","criterion","acceptable_alternatives","verification_method","evidence_ids"],"properties": {"id": {"type": "string"},"criterion": {"type": "string"},"acceptable_alternatives": {"type": "array","items": {"type": "string"}},"verification_method": {"enum": ["execution","human_rubric"]},"evidence_ids": {"type": "array","items": {"type": "string"}}}},
+    "task": {"type": "object","additionalProperties": false,"required": ["prompt","goal","starting_state","allowed_prior_knowledge","evidence_ids","normalization_notes","environment","requirements"],"properties": {"prompt": {"type": "string"},"goal": {"type": "string"},"starting_state": {"type": "string"},"allowed_prior_knowledge": {"type": "string"},"evidence_ids": {"type": "array","items": {"type": "string"}},"normalization_notes": {"type": "array","items": {"type": "string"}},"environment": {"$ref": "#/$defs/environment"},"requirements": {"type": "array","items": {"$ref": "#/$defs/requirement"}}}},
+    "classification": {"type": "object","additionalProperties": false,"required": ["primary","flags","doc_changes","rationale"],"properties": {"primary": {"enum": ["usage","configuration","troubleshooting","migration","conceptual","bug","feature","mixed","other","uncertain"]},"flags": {"type": "array","items": {"enum": ["existing_workaround","code_change_confound","version_uncertain","external_dependency","multi_task","edited_source"]}},"doc_changes": {"type": "array","items": {"enum": ["missing_step","prerequisite","configuration_example","troubleshooting","clarification","reference_navigation","correction","migration_guidance","cosmetic","mixed"]}},"rationale": {"type": "string"}}},
+    "provenance": {"type": "object","additionalProperties": false,"required": ["strength","claim","edge_evidence_ids","rationale"],"properties": {"strength": {"enum": ["A","B","C","D"]},"claim": {"enum": ["reported_motivation","explicit_link","corroborated_association","unverified_candidate"]},"edge_evidence_ids": {"type": "array","items": {"type": "string"}},"rationale": {"type": "string"}}},
+    "temporal": {"type": "object","additionalProperties": false,"required": ["task_cutoff_at","resolution_content_at","resolution_confirmed_at","integrated_at","pattern","long_lag","rationale"],"properties": {"task_cutoff_at": {"type": "string","format": "date-time","pattern": "Z$"},"resolution_content_at": {"anyOf": [{"type": "string","format": "date-time","pattern": "Z$"},{"type": "null"}]},"resolution_confirmed_at": {"anyOf": [{"type": "string","format": "date-time","pattern": "Z$"},{"type": "null"}]},"integrated_at": {"anyOf": [{"type": "string","format": "date-time","pattern": "Z$"},{"type": "null"}]},"pattern": {"enum": ["question_then_resolution_then_docs","docs_then_resolution","overlapping_or_uncertain","question_after_docs"]},"long_lag": {"type": "boolean"},"rationale": {"type": "string"}}},
+    "intervention": {"type": "object","additionalProperties": false,"required": ["repository","url","pr_number","branch","start_revision","end_revision","integrated_revision","author_at","committer_at","changed_paths","diff_manifest","evidence_ids"],"properties": {"repository": {"type": "string"},"url": {"type": "string","format": "uri"},"pr_number": {"anyOf": [{"type": "integer","minimum": 1},{"type": "null"}]},"branch": {"type": "string"},"start_revision": {"type": "string","pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"},"end_revision": {"type": "string","pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"},"integrated_revision": {"type": "string","pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"},"author_at": {"anyOf": [{"type": "string","format": "date-time","pattern": "Z$"},{"type": "null"}]},"committer_at": {"anyOf": [{"type": "string","format": "date-time","pattern": "Z$"},{"type": "null"}]},"changed_paths": {"type": "array","items": {"type": "string"}},"diff_manifest": {"type": "string"},"evidence_ids": {"type": "array","items": {"type": "string"}}}},
+    "snapshot": {"type": "object","additionalProperties": false,"required": ["repository","revision","manifest_path","manifest_sha256","available_at","availability_basis","availability_evidence_ids","software_version","scope_manifest"],"properties": {"repository": {"type": "string"},"revision": {"type": "string","pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"},"manifest_path": {"type": "string"},"manifest_sha256": {"type": "string","pattern": "^[a-f0-9]{64}$"},"available_at": {"anyOf": [{"type": "string","format": "date-time","pattern": "Z$"},{"type": "null"}]},"availability_basis": {"enum": ["deployment","release","repository_evidence","commit_time_proxy","unknown"]},"availability_evidence_ids": {"type": "array","items": {"type": "string"}},"software_version": {"anyOf": [{"type": "string"},{"type": "null"}]},"scope_manifest": {"type": "string"}}},
+    "snapshots": {"type": "object","additionalProperties": false,"required": ["D0","Dpre","D1"],"properties": {"D0": {"$ref": "#/$defs/snapshot"},"Dpre": {"$ref": "#/$defs/snapshot"},"D1": {"$ref": "#/$defs/snapshot"}}},
+    "pairing": {"type": "object","additionalProperties": false,"required": ["version_status","confounding","evidence_ids","rationale"],"properties": {"version_status": {"enum": ["compatible","incompatible","unknown"]},"confounding": {"enum": ["none_detected","reviewed_irrelevant","present","unknown"]},"evidence_ids": {"type": "array","items": {"type": "string"}},"rationale": {"type": "string"}}},
+    "resolution": {"type": "object","additionalProperties": false,"required": ["summary","procedure","signal","evidence_ids","contradictory_evidence_ids","verification","verification_artifact"],"properties": {"summary": {"type": "string"},"procedure": {"type": "array","items": {"type": "string"}},"signal": {"enum": ["user_confirmation","accepted_answer","maintainer_guidance","reproduced_outcome","other"]},"evidence_ids": {"type": "array","items": {"type": "string"}},"contradictory_evidence_ids": {"type": "array","items": {"type": "string"}},"verification": {"enum": ["reproduced","human_supported","unverified"]},"verification_artifact": {"anyOf": [{"type": "string"},{"type": "null"}]}}},
+    "assessment": {"type": "object","additionalProperties": false,"required": ["status","support_ids","uncovered_requirement_ids","search_audit","rationale"],"properties": {"status": {"enum": ["sufficient","partial","insufficient","unknown"]},"support_ids": {"type": "array","items": {"type": "string"}},"uncovered_requirement_ids": {"type": "array","items": {"type": "string"}},"search_audit": {"type": "string"},"rationale": {"type": "string"}}},
+    "answerability": {"type": "object","additionalProperties": false,"required": ["D0","D1","delta"],"properties": {"D0": {"$ref": "#/$defs/assessment"},"D1": {"$ref": "#/$defs/assessment"},"delta": {"enum": ["new_support","improved_navigation_or_clarity","unchanged","regressed","unknown"]}}},
+    "support": {"type": "object","additionalProperties": false,"required": ["id","snapshot","requirement_ids","evidence_id","document_path","revision","content_sha256","heading","line_start","line_end","quote","relation"],"properties": {"id": {"type": "string"},"snapshot": {"enum": ["D0","Dpre","D1"]},"requirement_ids": {"type": "array","items": {"type": "string"}},"evidence_id": {"type": "string"},"document_path": {"type": "string"},"revision": {"type": "string","pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"},"content_sha256": {"type": "string","pattern": "^[a-f0-9]{64}$"},"heading": {"anyOf": [{"type": "string"},{"type": "null"}]},"line_start": {"type": "integer","minimum": 1},"line_end": {"type": "integer","minimum": 1},"quote": {"type": "string"},"relation": {"enum": ["supports","prerequisite","contradicts","navigation"]}}},
+    "reference": {"type": "object","additionalProperties": false,"required": ["id","snapshot","from_path","requested_target","resolved_target","target_revision","target_sha256","status","required_for_task","evidence_ids"],"properties": {"id": {"type": "string"},"snapshot": {"enum": ["D0","Dpre","D1"]},"from_path": {"type": "string"},"requested_target": {"type": "string"},"resolved_target": {"anyOf": [{"type": "string"},{"type": "null"}]},"target_revision": {"anyOf": [{"type": "string","pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"},{"type": "null"}]},"target_sha256": {"anyOf": [{"type": "string","pattern": "^[a-f0-9]{64}$"},{"type": "null"}]},"status": {"enum": ["resolved","broken","ambiguous","external_unfrozen","out_of_scope"]},"required_for_task": {"type": "boolean"},"evidence_ids": {"type": "array","items": {"type": "string"}}}},
+    "span": {"type": "object","additionalProperties": false,"required": ["start","end","quote"],"properties": {"start": {"type": "integer","minimum": 0},"end": {"type": "integer","minimum": 0},"quote": {"type": "string"}}},
+    "evidence": {"type": "object","additionalProperties": false,"required": ["id","kind","url","native_id","revision_id","created_at","observed_at","artifact_path","content_sha256","span"],"properties": {"id": {"type": "string"},"kind": {"enum": ["task_post","answer","confirmation","motivation_statement","reference_event","commit","availability","version","license","document","other"]},"url": {"type": "string","format": "uri"},"native_id": {"anyOf": [{"type": "string"},{"type": "null"}]},"revision_id": {"anyOf": [{"type": "string"},{"type": "null"}]},"created_at": {"anyOf": [{"type": "string","format": "date-time","pattern": "Z$"},{"type": "null"}]},"observed_at": {"type": "string","format": "date-time","pattern": "Z$"},"artifact_path": {"type": "string"},"content_sha256": {"type": "string","pattern": "^[a-f0-9]{64}$"},"span": {"anyOf": [{"$ref": "#/$defs/span"},{"type": "null"}]}}},
+    "dedup": {"type": "object","additionalProperties": false,"required": ["group_id","task_family_id","intervention_family_id","duplicate_of","rationale"],"properties": {"group_id": {"type": "string"},"task_family_id": {"type": "string"},"intervention_family_id": {"type": "string"},"duplicate_of": {"anyOf": [{"type": "string"},{"type": "null"}]},"rationale": {"type": "string"}}},
+    "review": {"type": "object","additionalProperties": false,"required": ["reviewer_id","reviewed_at","independence","decision","dimensions_manifest","evidence_ids"],"properties": {"reviewer_id": {"type": "string"},"reviewed_at": {"type": "string","format": "date-time","pattern": "Z$"},"independence": {"type": "boolean"},"decision": {"enum": ["approve","reject","needs_work"]},"dimensions_manifest": {"type": "string"},"evidence_ids": {"type": "array","items": {"type": "string"}}}},
+    "review_summary": {"type": "object","additionalProperties": false,"required": ["reviews","adjudication","adjudicated_by","adjudicated_at","rationale"],"properties": {"reviews": {"type": "array","items": {"$ref": "#/$defs/review"}},"adjudication": {"enum": ["approved","rejected","pending"]},"adjudicated_by": {"anyOf": [{"type": "string"},{"type": "null"}]},"adjudicated_at": {"anyOf": [{"type": "string","format": "date-time","pattern": "Z$"},{"type": "null"}]},"rationale": {"type": "string"}}},
+    "rights": {"type": "object","additionalProperties": false,"required": ["release_mode","status","license_manifest","attribution_manifest","redaction_manifest","evidence_ids","rationale"],"properties": {"release_mode": {"enum": ["full","metadata_only","withheld"]},"status": {"enum": ["cleared","pending","restricted"]},"license_manifest": {"type": "string"},"attribution_manifest": {"type": "string"},"redaction_manifest": {"anyOf": [{"type": "string"},{"type": "null"}]},"evidence_ids": {"type": "array","items": {"type": "string"}},"rationale": {"type": "string"}}},
+    "gate": {"type": "object","additionalProperties": false,"required": ["id","result","reason_codes","evidence_ids"],"properties": {"id": {"enum": ["G0","G1","G2","G3","G4","G5","G6","G7","G8"]},"result": {"enum": ["pass","fail","unknown"]},"reason_codes": {"type": "array","items": {"type": "string"}},"evidence_ids": {"type": "array","items": {"type": "string"}}}},
+    "quality": {"type": "object","additionalProperties": false,"required": ["gates","reason_codes"],"properties": {"gates": {"type": "array","items": {"$ref": "#/$defs/gate"}},"reason_codes": {"type": "array","items": {"type": "string"}}}}
+  }
+}

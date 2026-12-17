@@ -1,0 +1,15 @@
+schema_version: docspectra.observability_budget_policy.v1
+policy_id: personal_hybrid_local_budget_v1
+policy_version: "1.0.0"
+max_input_tokens: 500000
+max_output_tokens: 250000
+max_total_tokens: 750000
+max_estimated_cost_usd: 0.0
+max_model_runtime_ms: 3600000.0
+max_attempts_per_task: 3
+input_cost_per_million_usd:
+  deterministic_stub: 0.0
+  ollama: 0.0
+output_cost_per_million_usd:
+  deterministic_stub: 0.0
+  ollama: 0.0

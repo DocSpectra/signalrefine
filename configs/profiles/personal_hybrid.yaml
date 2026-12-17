@@ -1,0 +1,11 @@
+schema_version: docspectra.personal_hybrid_profile.v1
+profile_id: personal_hybrid
+profile_version: "1.0.0"
+default_backend: deterministic_stub
+local_working_set_limit_bytes: 17179869184
+max_concurrency: 1
+artifact_store: local_filesystem
+scheduler_backend: inline
+cloud_escalation_enabled: false
+allowed_cloud_data_classifications: []
+telemetry_exporters: []

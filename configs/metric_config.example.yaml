@@ -1,0 +1,13 @@
+enabled_families:
+  - structural
+  - lightweight
+  - specificity
+structural_condition: structural_full
+short_section_max_words: 20
+long_section_min_words: 200
+spectral_dense_threshold: 1200
+spectral_solver_tolerance: 1.0e-7
+spectral_max_iterations: 10000
+magnetic_charge: 0.25
+dispersion_k: 10
+phase_k: 10

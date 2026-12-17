@@ -1,0 +1,14 @@
+{
+  "catalog_name": "specificity_generic_verbs",
+  "catalog_version": "v1",
+  "entries": [
+    "change",
+    "configure",
+    "handle",
+    "manage",
+    "run",
+    "set up",
+    "update",
+    "use"
+  ]
+}

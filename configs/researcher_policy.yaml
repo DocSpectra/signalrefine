@@ -1,0 +1,43 @@
+schema_version: docspectra.researcher_policy.v1
+policy_name: docspectra-local-repository-research
+policy_version: "1.0.0"
+adapter: deterministic_repository
+allowed_source_types:
+  - doc
+  - code
+  - config
+  - test
+  - changelog
+include_globs:
+  - "**/*.md"
+  - "**/*.markdown"
+  - "**/*.rst"
+  - "**/*.txt"
+  - "**/*.py"
+  - "**/*.js"
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.rs"
+  - "**/*.go"
+  - "**/*.java"
+  - "**/*.yaml"
+  - "**/*.yml"
+  - "**/*.json"
+  - "**/*.toml"
+  - "**/*.ini"
+  - "**/*.cfg"
+exclude_globs:
+  - ".git/**"
+  - ".venv/**"
+  - "artifacts/**"
+  - "dist/**"
+  - "raw/**"
+  - "reports/**"
+  - "results/**"
+  - "runs/**"
+max_files_searched: 100
+max_file_bytes: 1048576
+max_evidence_records: 8
+max_excerpt_chars: 240
+context_unit_budget_per_candidate: 256
+context_units_per_evidence: 32

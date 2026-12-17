@@ -1,0 +1,42 @@
+schema_version: docspectra.selection_config.v1
+policy_name: docspectra-default-finding-selection
+policy_version: "1.0.0"
+priority_factors:
+  - severity
+retrieval_priority_enabled: false
+deduplication_scope: lane_path_v1
+minimum_severity: low
+severity_weights:
+  info: 0
+  low: 1
+  medium: 2
+  high: 3
+  critical: 4
+max_candidates: 50
+max_candidates_per_lane:
+  lightweight: 25
+  structural: 25
+  specificity: 25
+candidate_type_by_finding_type:
+  BROKEN_LINK_CLUSTER: link_repair
+  HEADING_STRUCTURE_ISSUE: workflow_clarification
+  ISOLATED_COMPONENT: navigation_improvement
+  LOW_SPECIFICITY: specificity_improvement
+  NAVIGATION_DEAD_END: navigation_improvement
+  ORPHAN_PAGE: navigation_improvement
+  OVERSIZED_PAGE: workflow_clarification
+  VAGUE_PROCEDURE: specificity_improvement
+objective_by_candidate_type:
+  link_repair: Investigate a repository-grounded repair for unresolved links.
+  navigation_improvement: Investigate a repository-grounded navigation improvement.
+  specificity_improvement: Investigate how to make the scoped prose more specific.
+  workflow_clarification: Investigate how to clarify the scoped documentation workflow.
+required_evidence_by_candidate_type:
+  link_repair:
+    - authored link target and repository destination
+  navigation_improvement:
+    - current page graph and related documentation
+  specificity_improvement:
+    - current prose and repository-grounded terminology
+  workflow_clarification:
+    - current page structure and related workflow documentation

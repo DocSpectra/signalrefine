@@ -1,0 +1,31 @@
+schema_version: docspectra.authoring_policy.v1
+policy_name: docspectra-bounded-author-editor
+policy_version: "1.0.0"
+adapter: deterministic_stub
+prompt_bundle_version: "1.0.0"
+max_rounds: 3
+max_modified_lines: 500
+allowed_patch_types:
+  - clarification
+  - default_value_documentation
+  - example_addition
+  - link_addition
+  - link_repair
+  - parameter_documentation
+  - workflow_guidance
+forbidden_claim_terms:
+  - graph score
+  - held-out
+  - increase specificity
+  - retrieval outcome
+author_prompt: >-
+  Propose one bounded documentation patch from typed findings, repository
+  evidence, and source context. Cite every substantive change. Do not optimize
+  metrics, claim evaluation results, apply the patch, or approve your work.
+editor_prompt: >-
+  Review the typed patch for evidence support, clarity, maintainability, scope,
+  unnecessary rewriting, style, overclaiming, and risk. Return only a typed
+  recommendation. Do not evaluate retrieval results or make a final decision.
+revision_prompt: >-
+  Answer one typed editor decision by revising, defending, or withdrawing the
+  patch. Use only supplied evidence and remain within the original scope.

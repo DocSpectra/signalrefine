@@ -1,0 +1,10 @@
+include configs/workflow_conformance.yaml
+include configs/metric_config.example.yaml configs/structural_topology_only.yaml
+include configs/rule_catalog.yaml configs/selection_config.yaml
+include configs/researcher_policy.yaml configs/authoring_policy.yaml configs/frontier_direct.yaml
+include configs/lane_lightweight.yaml configs/lane_structural_topology_only.yaml configs/lane_structural_full.yaml
+include configs/lane_specificity.yaml configs/lane_combined.yaml
+include configs/observability_budget.yaml configs/budgets/personal_hybrid_local.yaml
+include configs/profiles/personal_hybrid.yaml configs/inference_policies/personal_hybrid_stub.yaml
+prune tests
+recursive-include tests/fixtures/markdown_corpus *.md *.markdown

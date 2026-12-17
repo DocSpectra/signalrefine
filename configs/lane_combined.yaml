@@ -1,0 +1,32 @@
+schema_version: docspectra.lane_protocol_config.v1
+protocol_name: docspectra-combined-stub
+protocol_version: "1.0.0"
+mode: combined
+adapter: deterministic_stub
+combined_order:
+  - lightweight
+  - structural
+  - specificity
+structural_condition: structural_full
+lanes:
+  lightweight:
+    enabled: true
+    max_candidates: 25
+    token_budget: 800
+    model_ladder:
+      - deterministic_stub
+    stub_tokens_per_candidate: 32
+  structural:
+    enabled: true
+    max_candidates: 25
+    token_budget: 800
+    model_ladder:
+      - deterministic_stub
+    stub_tokens_per_candidate: 32
+  specificity:
+    enabled: true
+    max_candidates: 25
+    token_budget: 800
+    model_ladder:
+      - deterministic_stub
+    stub_tokens_per_candidate: 32

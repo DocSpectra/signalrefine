@@ -1,0 +1,40 @@
+schema_version: docspectra.workflow_conformance_config.v1
+workflow_id: S012-local-governed-workflow-conformance
+workflow_version: "1.0.0"
+run_id: s012-conformance
+development_only: true
+source_fixture: ../tests/fixtures/markdown_corpus
+docs_root: .
+created_at: "2026-07-27T22:00:00Z"
+conditions:
+  - baseline
+  - lightweight_only
+  - structural_full
+  - specificity_only
+  - combined
+  - frontier_direct
+  - structural_topology_only
+metric_config_full: metric_config.example.yaml
+metric_config_topology_only: structural_topology_only.yaml
+rule_catalog: rule_catalog.yaml
+selection_config: selection_config.yaml
+researcher_config: researcher_policy.yaml
+authoring_config: authoring_policy.yaml
+frontier_direct_config: frontier_direct.yaml
+lane_configs:
+  lightweight_only: lane_lightweight.yaml
+  structural_full: lane_structural_full.yaml
+  specificity_only: lane_specificity.yaml
+  combined: lane_combined.yaml
+  structural_topology_only: lane_structural_topology_only.yaml
+observability_budget: observability_budget.yaml
+personal_profile: profiles/personal_hybrid.yaml
+workflow_model_policy: inference_policies/personal_hybrid_stub.yaml
+inference_model_policy: inference_policies/personal_hybrid_stub.yaml
+inference_budget: budgets/personal_hybrid_local.yaml
+inference_prompt: >-
+  Return one JSON object with status set to ok for this development-only local
+  governed workflow conformance request. Do not use evaluation data.
+inference_estimated_input_tokens: 48
+inference_max_output_tokens: 64
+max_approved_patches: 20

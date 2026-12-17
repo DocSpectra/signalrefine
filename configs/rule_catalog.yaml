@@ -1,0 +1,124 @@
+schema_version: docspectra.rule_catalog.v1
+catalog_name: docspectra-default-rules
+catalog_version: "1.0.0"
+rules:
+  - rule_id: LW_BROKEN_LINK_CLUSTER
+    rule_version: "1.0.0"
+    signal_family: lightweight
+    finding_type: BROKEN_LINK_CLUSTER
+    target_type: page
+    description: The page contains one or more unresolved internal links.
+    source_basis: engineering
+    enabled: true
+    conditions:
+      broken_link_count:
+        gte: 1
+    severity_function:
+      type: constant
+      value: high
+    rationale: Deterministic link validation found unresolved internal targets.
+  - rule_id: LW_HEADING_STRUCTURE_ISSUE
+    rule_version: "1.0.0"
+    signal_family: lightweight
+    finding_type: HEADING_STRUCTURE_ISSUE
+    target_type: page
+    description: The page repeats one or more normalized heading labels.
+    source_basis: engineering
+    enabled: true
+    conditions:
+      duplicate_heading_count:
+        gte: 1
+    severity_function:
+      type: constant
+      value: medium
+    rationale: Repeated normalized headings can make page structure ambiguous.
+  - rule_id: LW_OVERSIZED_PAGE
+    rule_version: "1.0.0"
+    signal_family: lightweight
+    finding_type: OVERSIZED_PAGE
+    target_type: page
+    description: The page contains at least 1000 prose words.
+    source_basis: engineering
+    enabled: true
+    conditions:
+      page_word_count:
+        gte: 1000
+    severity_function:
+      type: constant
+      value: medium
+    rationale: The declared engineering boundary identifies a large page.
+  - rule_id: SPEC_LOW_SPECIFICITY
+    rule_version: "1.0.0"
+    signal_family: specificity
+    finding_type: LOW_SPECIFICITY
+    target_type: text_unit
+    description: The text-unit specificity proxy is at or below one third.
+    source_basis: engineering
+    enabled: true
+    conditions:
+      specificity_proxy_score:
+        lte: 0.3333333333333333
+    severity_function:
+      type: constant
+      value: medium
+    rationale: Multiple transparent lexical penalties lowered the proxy score.
+  - rule_id: SPEC_VAGUE_PROCEDURE
+    rule_version: "1.0.0"
+    signal_family: specificity
+    finding_type: VAGUE_PROCEDURE
+    target_type: text_unit
+    description: The text unit contains a cataloged vague phrase.
+    source_basis: engineering
+    enabled: true
+    conditions:
+      vague_phrase_count:
+        gte: 1
+    severity_function:
+      type: constant
+      value: low
+    rationale: The versioned phrase catalog matched vague procedural language.
+  - rule_id: STRUCT_ISOLATED_COMPONENT
+    rule_version: "1.0.0"
+    signal_family: structural
+    finding_type: ISOLATED_COMPONENT
+    target_type: page
+    description: The page belongs to a one-page weak component.
+    source_basis: engineering
+    enabled: true
+    conditions:
+      weak_component_size:
+        eq: 1
+    severity_function:
+      type: constant
+      value: high
+    rationale: The page is isolated in the undirected shadow of the page graph.
+  - rule_id: STRUCT_NAVIGATION_DEAD_END
+    rule_version: "1.0.0"
+    signal_family: structural
+    finding_type: NAVIGATION_DEAD_END
+    target_type: page
+    description: The page has incoming links and no outgoing links.
+    source_basis: engineering
+    enabled: true
+    conditions:
+      is_sink:
+        eq: true
+    severity_function:
+      type: constant
+      value: medium
+    rationale: The page is a deterministic sink in page_markdown_v1.
+  - rule_id: STRUCT_ORPHAN_PAGE
+    rule_version: "1.0.0"
+    signal_family: structural
+    finding_type: ORPHAN_PAGE
+    target_type: page
+    description: The page has neither incoming nor outgoing links.
+    source_basis: engineering
+    enabled: true
+    conditions:
+      is_orphan:
+        eq: true
+    severity_function:
+      type: constant
+      value: high
+    rationale: The page is disconnected from all projected page links.

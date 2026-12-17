@@ -1,0 +1,15 @@
+schema_version: docspectra.lane_protocol_config.v1
+protocol_name: docspectra-structural-topology-only-stub
+protocol_version: "1.0.0"
+mode: structural
+adapter: deterministic_stub
+combined_order: []
+structural_condition: structural_topology_only
+lanes:
+  structural:
+    enabled: true
+    max_candidates: 25
+    token_budget: 800
+    model_ladder:
+      - deterministic_stub
+    stub_tokens_per_candidate: 32

@@ -1,0 +1,16 @@
+{
+  "catalog_name": "specificity_vague_phrases",
+  "catalog_version": "v1",
+  "entries": [
+    "appropriate",
+    "as needed",
+    "configure accordingly",
+    "may need to",
+    "normally",
+    "set up properly",
+    "several",
+    "some",
+    "typically",
+    "various"
+  ]
+}

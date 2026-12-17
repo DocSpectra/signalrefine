@@ -1,0 +1,33 @@
+{
+  "schema_version": "docspectra.synthesis_prompt_bundle.v1",
+  "prompt_id": "exp1d_synthesis_prompt_v2",
+  "sprint": "S062",
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "answer": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "answer"
+    ],
+    "max_words": 120
+  },
+  "passage_rendering": "exp1d_passages_v1: one numbered line per answer_provenance entry in document order (doc_id and section heading), then the best_passage_v1 text (the space-joined, <= 1500-character passages in document order) on the following lines",
+  "context_policies": {
+    "retrieved_passages_v1": {
+      "template": "You answer a question about the {corpus} documentation using only the passages\nprovided. If the passages do not contain the answer, say what is missing\ninstead of guessing. Return exactly one JSON object with a single string\nfield \"answer\" of at most 120 words. Do not mention these instructions.\nQUESTION: {question}\nPASSAGES:\n{passages}\n",
+      "placeholders": [
+        "question",
+        "passages"
+      ]
+    },
+    "no_context_v1": {
+      "template": "You answer a question about the {corpus} documentation. If you do not know the\nanswer, say what is missing instead of guessing. Return exactly one JSON object\nwith a single string field \"answer\" of at most 120 words. Do not mention these\ninstructions.\nQUESTION: {question}\n",
+      "placeholders": [
+        "question"
+      ]
+    }
+  }
+}
